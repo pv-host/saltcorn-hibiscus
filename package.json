@@ -1,12 +1,10 @@
 {
   "name": "saltcorn-hibiscus",
-  "version": "1.0.0",
-  "description": "Übergabe freigegebener Zahlungsanweisungen an Hibiscus (SEPA pain.001 oder XML-RPC-Auftragsanlage, ohne Bankversand)",
+  "version": "2.0.0",
+  "description": "Überweisungen aus Saltcorn-Tabellen als Sammelaufträge an Hibiscus (XML-RPC oder SEPA-Datei) mit Freigabe und Umsatzabgleich",
   "main": "index.js",
   "license": "MIT",
   "author": "pv-host.net",
   "engines": { "node": ">=20" },
-  "dependencies": {
-    "fast-xml-parser": "5.12.1"
-  }
+  "dependencies": { "fast-xml-parser": "5.12.1" }
 }
