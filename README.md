@@ -32,5 +32,5 @@ Lizenz: MIT
 
 ## Änderungen
 
-- 2.1.0: Deutsches Zahlenformat (Feldansicht `hibiscus_betrag`), Ansichten für alle angemeldeten Saltcorn-Rollen (Rechte über `firmenrolle`), Personen mit Anzeigename statt E-Mail, Speichern der Einrichtung führt zur Hibiscus-Einrichtung bzw. Laufakte zurück.
+- 2.1.0: Deutsches Zahlenformat (Feldansicht `hibiscus_betrag`), Ansichten für alle angemeldeten Saltcorn-Rollen (Rechte weiterhin je Konto über `hibiscus_berechtigung`), Personen mit Anzeigename statt E-Mail, Speichern der Einrichtung führt zur Hibiscus-Einrichtung bzw. Laufakte zurück.
 - 2.0.1: Bearbeiten-/Anzeige-Ansichten ohne Spaltenliste (Fehler „reading 'map'“) werden beim Start aus dem gespeicherten Layout repariert; Layoutanpassungen bleiben erhalten.
