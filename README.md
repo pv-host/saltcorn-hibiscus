@@ -1,4 +1,4 @@
-# saltcorn-hibiscus 2.0.0
+# saltcorn-hibiscus 2.1.0
 
 Saltcorn-Plugin für die Übergabe von Überweisungen an die Onlinebanking-Software Hibiscus (Jameica). Zahlungsaufträge entstehen aus beliebigen Saltcorn-Tabellen per Trigger, werden je Belastungskonto zu Zahlungsläufen gebündelt, im Vier-Augen-Prinzip freigegeben und als ungesendeter Sammelauftrag (XML-RPC) oder als SEPA-Datei (pain.001) an Hibiscus übergeben. Das Senden an die Bank erfolgt immer in Hibiscus. Der Umsatzabgleich erkennt die Ausführung und meldet sie an die Quelltabelle zurück.
 
@@ -29,3 +29,8 @@ Geschützter Download der SEPA-Dateien: `/hibiscus/sepa?f=…` (nur mit Berechti
 Über Einstellungen → Module (Quelle `local`, `git` oder nach Veröffentlichung `npm`). Mit saltcorn-invoicedesk: nach diesem installieren; der Trigger „InvoiceDesk Zahlung an Hibiscus“ wird dann automatisch ergänzt. Konfiguration (XML-RPC-Adresse, Benutzer, Master-Passwort – verschlüsselt gespeichert –, TLS-Prüfung, CA-Zertifikat, Zeitlimit, SEPA-Format, Rückmeldewerte) unter Einstellungen → Module → saltcorn-hibiscus. Details: Betriebshandbuch.
 
 Lizenz: MIT
+
+## Änderungen
+
+- 2.1.0: Deutsches Zahlenformat (Feldansicht `hibiscus_betrag`), Ansichten für alle angemeldeten Saltcorn-Rollen (Rechte über `firmenrolle`), Personen mit Anzeigename statt E-Mail, Speichern der Einrichtung führt zur Hibiscus-Einrichtung bzw. Laufakte zurück.
+- 2.0.1: Bearbeiten-/Anzeige-Ansichten ohne Spaltenliste (Fehler „reading 'map'“) werden beim Start aus dem gespeicherten Layout repariert; Layoutanpassungen bleiben erhalten.

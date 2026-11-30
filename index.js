@@ -405,13 +405,15 @@ module.exports = {
   sc_plugin_api_version: 1,
   plugin_name: "saltcorn-hibiscus",
   configuration_workflow,
-  actions: (cfg) => { if (cfg) CFG = cfg; return actions; }, routes: (cfg) => { if (cfg) CFG = cfg; return routes; }, fileviews: (cfg) => { if (cfg) CFG = cfg; return fileviews; },
+  actions: (cfg) => { if (cfg) CFG = cfg; return actions; }, routes: (cfg) => { if (cfg) CFG = cfg; return routes; }, fileviews: (cfg) => { if (cfg) CFG = cfg; return fileviews; }, fieldviews: () => require("./lib/zahl").fieldviews,
   api: { vormerken, umsatzAbgleich },
   onLoad: async (cfg) => {
     CFG = cfg || {};
     try {
       const st = getState();
-      if (!st || st.getConfig("hibiscus_eingerichtet", null)) return;
+      if (!st) return;
+      const rep = []; await aufbau.angleichen(spec, rep); await aufbau.repairViews(spec.views || [], rep); if (rep.length) st.log(2, "saltcorn-hibiscus: " + rep.join("; "));
+      if (st.getConfig("hibiscus_eingerichtet", null)) return;
       const log = await aufbau.ensure(spec);
       await st.setConfig("hibiscus_eingerichtet", VERSION);
       if (log.length) st.log(2, "saltcorn-hibiscus Ersteinrichtung: " + log.join("; "));
