@@ -3,16 +3,19 @@
   "Action:Save|Field:aktiv|Field:bezeichnung|Field:bic|Field:hibiscus_id|Field:iban|Field:kontoinhaber|Field:modus|Field:schluessel|Field:vier_augen"
  ],
  "hibiscus_berechtigung_liste": [
-  "Action:Delete|Field:recht|JoinField:benutzer.anzeige|JoinField:konto.bezeichnung|ViewLink:Own:hibiscus_berechtigung_bearbeiten"
+  "Action:Delete|Field:recht|JoinField:benutzer.anzeige|JoinField:konto.bezeichnung|ViewLink:Own:hibiscus_berechtigung_bearbeiten",
+  "Field:aktiv|Field:recht|JoinField:benutzer.anzeige|JoinField:konto.bezeichnung|ViewLink:Own:hibiscus_berechtigung_bearbeiten"
  ],
  "hibiscus_berechtigung_bearbeiten": [
-  "Action:Save|Field:benutzer|Field:konto|Field:recht"
+  "Action:Save|Field:benutzer|Field:konto|Field:recht",
+  "Action:Delete|Action:Save|Field:aktiv|Field:benutzer|Field:konto|Field:recht"
  ],
  "hibiscus_auftrag_liste": [
   "Field:betrag|Field:empfaenger_name|Field:fehler|Field:iban|Field:referenz|Field:status|Field:termin|Field:verwendungszweck|JoinField:konto.bezeichnung|JoinField:lauf.laufnummer"
  ],
  "hibiscus_konto_liste": [
-  "Action:hibiscus_lauf_bilden|Field:bezeichnung|Field:hibiscus_id|Field:iban|Field:modus|Field:schluessel|Field:vier_augen|ViewLink:Own:hibiscus_konto_bearbeiten"
+  "Action:hibiscus_lauf_bilden|Field:bezeichnung|Field:hibiscus_id|Field:iban|Field:modus|Field:schluessel|Field:vier_augen|ViewLink:Own:hibiscus_konto_bearbeiten",
+  "Action:hibiscus_lauf_bilden|Field:aktiv|Field:bezeichnung|Field:hibiscus_id|Field:iban|Field:modus|Field:schluessel|Field:vier_augen|ViewLink:Own:hibiscus_konto_bearbeiten"
  ],
  "hibiscus_auftrag_offen": [
   "Action:hibiscus_auftrag_stornieren|Field:betrag|Field:empfaenger_name|Field:iban|Field:referenz|Field:termin|Field:verwendungszweck|JoinField:konto.bezeichnung"
