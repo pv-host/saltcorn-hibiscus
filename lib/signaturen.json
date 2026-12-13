@@ -1,0 +1,35 @@
+{
+ "hibiscus_konto_bearbeiten": [
+  "Action:Save|Field:aktiv|Field:bezeichnung|Field:bic|Field:hibiscus_id|Field:iban|Field:kontoinhaber|Field:modus|Field:schluessel|Field:vier_augen"
+ ],
+ "hibiscus_berechtigung_liste": [
+  "Action:Delete|Field:recht|JoinField:benutzer.anzeige|JoinField:konto.bezeichnung|ViewLink:Own:hibiscus_berechtigung_bearbeiten"
+ ],
+ "hibiscus_berechtigung_bearbeiten": [
+  "Action:Save|Field:benutzer|Field:konto|Field:recht"
+ ],
+ "hibiscus_auftrag_liste": [
+  "Field:betrag|Field:empfaenger_name|Field:fehler|Field:iban|Field:referenz|Field:status|Field:termin|Field:verwendungszweck|JoinField:konto.bezeichnung|JoinField:lauf.laufnummer"
+ ],
+ "hibiscus_konto_liste": [
+  "Action:hibiscus_lauf_bilden|Field:bezeichnung|Field:hibiscus_id|Field:iban|Field:modus|Field:schluessel|Field:vier_augen|ViewLink:Own:hibiscus_konto_bearbeiten"
+ ],
+ "hibiscus_auftrag_offen": [
+  "Action:hibiscus_auftrag_stornieren|Field:betrag|Field:empfaenger_name|Field:iban|Field:referenz|Field:termin|Field:verwendungszweck|JoinField:konto.bezeichnung"
+ ],
+ "hibiscus_lauf_liste": [
+  "Field:anzahl|Field:laufnummer|Field:status|Field:summe|Field:termin|JoinField:erstellt_von.anzeige|JoinField:freigegeben_von.anzeige|JoinField:konto.bezeichnung|ViewLink:Own:hibiscus_lauf_akte"
+ ],
+ "hibiscus_lauf_positionen": [
+  "Field:ausgefuehrt_am|Field:betrag|Field:empfaenger_name|Field:end_to_end_id|Field:iban|Field:status|Field:verwendungszweck"
+ ],
+ "hibiscus_protokoll_liste": [
+  "Field:details|Field:ereignis|Field:zeit|JoinField:benutzer.anzeige"
+ ],
+ "hibiscus_lauf_klaerung": [
+  "Action:Save|Field:klaerung"
+ ],
+ "hibiscus_lauf_akte": [
+  "Action:hibiscus_lauf_abbrechen|Action:hibiscus_lauf_freigeben|Action:hibiscus_lauf_klaeren|Action:hibiscus_lauf_uebertragen|Field:anzahl|Field:fehler|Field:hibiscus_ref|Field:klaerung|Field:laufnummer|Field:sepa_datei|Field:status|Field:summe|Field:termin|Field:uebertragen_am|JoinField:erstellt_von.anzeige|JoinField:freigegeben_von.anzeige|JoinField:konto.bezeichnung|ViewLink:Own:hibiscus_lauf_klaerung"
+ ]
+}

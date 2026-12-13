@@ -39,7 +39,7 @@ const configuration_workflow = () => new Workflow({
         { name: "tls_pruefen", label: "TLS-Zertifikat prüfen", type: "Bool", default: true },
         { name: "ca_pem", label: "CA-/Serverzertifikat (PEM)", type: "String", fieldview: "textarea", sublabel: "für selbst signierte Jameica-Zertifikate" },
         { name: "timeout_s", label: "Zeitlimit (Sekunden)", type: "Integer", default: 30 },
-        { name: "null_support", label: "Hibiscus: xmlrpc.supports.null = true", type: "Bool", default: false, sublabel: "Erfolg wird dann als leere Antwort gemeldet" },
+        { name: "null_support", label: "Hibiscus: xmlrpc.supports.null = true", type: "Bool", default: false, sublabel: "Hibiscus-Standard ist true. Empfohlen: in Hibiscus xmlrpc.supports.null=false setzen (cfg/de.willuhn.jameica.hbci.xmlrpc.Plugin.properties) und hier aus lassen – dann liefert Hibiscus die Auftrags-ID und Fehler als Fault." },
         { name: "pain_profil", label: "SEPA-Dateiformat", type: "String", attributes: { options: "pain.001.001.09,pain.001.001.03" }, default: "pain.001.001.09" },
         { name: "umsatz_tage", label: "Umsatzabgleich: Läufe der letzten Tage", type: "Integer", default: 60 },
         { name: "rueckmeldung", label: "Rückmeldewerte an die Quelle", type: "String", fieldview: "textarea",
@@ -83,7 +83,7 @@ async function protokoll(o) {
 async function hatRecht(user, kontoId, ...rechte) {
   if (!user || !user.id) return false;
   const rows = await T("hibiscus_berechtigung").getRows({ benutzer: user.id, konto: idOf(kontoId) });
-  return rows.some((r) => rechte.includes(r.recht));
+  return rows.some((r) => r.aktiv !== false && rechte.includes(r.recht));
 }
 // Rueckmeldung an die Quelltabelle (z. B. beleg.zahlstatus / beleg.bezahlt_am)
 async function rueckmelden(a, status, datum) {
@@ -235,7 +235,7 @@ async function laufUebertragen({ row, user }) {
     const res = await rpc.call(rpcCfg(), "hibiscus.xmlrpc.sepasammelueberweisung.create", [auftrag]);
     if (CFG.null_support) { if (res == null || res === "") ergebnis = "erfolg"; else { ergebnis = "fehler"; msg = String(res).slice(0, 500); } }
     else if (res != null && String(res).trim() !== "") { ergebnis = "erfolg"; ref = String(res).slice(0, 100); }
-    else { ergebnis = "unklar"; msg = "Leere Antwort von Hibiscus"; }
+    else { ergebnis = "unklar"; msg = "Leere Antwort von Hibiscus (vermutlich xmlrpc.supports.null=true in Hibiscus – Einstellung angleichen)"; }
   } catch (e) {
     if (e.fault) { ergebnis = "fehler"; msg = `Hibiscus lehnte ab: ${e.message}`; }
     else if (e.sent === false) { ergebnis = "fehler"; msg = `Hibiscus nicht erreicht: ${e.message}`; }
@@ -405,7 +405,7 @@ module.exports = {
   sc_plugin_api_version: 1,
   plugin_name: "saltcorn-hibiscus",
   configuration_workflow,
-  actions: (cfg) => { if (cfg) CFG = cfg; return actions; }, routes: (cfg) => { if (cfg) CFG = cfg; return routes; }, fileviews: (cfg) => { if (cfg) CFG = cfg; return fileviews; }, fieldviews: () => require("./lib/zahl").fieldviews,
+  actions: (cfg) => { if (cfg) CFG = cfg; return actions; }, routes: (cfg) => { if (cfg) CFG = cfg; return routes; }, fileviews: (cfg) => { if (cfg) CFG = cfg; return fileviews; }, fieldviews: () => ({ ...require("./lib/zahl").fieldviews, ...require("./lib/aufbau").SCHALTER }),
   api: { vormerken, umsatzAbgleich },
   onLoad: async (cfg) => {
     CFG = cfg || {};
