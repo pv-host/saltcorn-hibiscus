@@ -1,6 +1,6 @@
 {
   "name": "saltcorn-hibiscus",
-  "version": "2.4.3",
+  "version": "2.4.4",
   "description": "Überweisungen aus Saltcorn-Tabellen als Sammelaufträge an Hibiscus (XML-RPC oder SEPA-Datei) mit Freigabe und Umsatzabgleich",
   "main": "index.js",
   "license": "MIT",

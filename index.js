@@ -358,7 +358,31 @@ const vormerkenFelder = [
   { name: "status_feld", label: "Rückmeldung: Statusfeld der Quelle", type: "String" },
   { name: "datum_feld", label: "Rückmeldung: Datumsfeld für Ausführung", type: "String" },
 ];
+// Schreibschutz: Konten, Läufe, Aufträge und Protokoll schreibt nur das Plugin selbst (Aktionen ohne Benutzerkontext).
+// Die Eigentümerformel der Tabellen gibt Kontoberechtigten Lesezugriff – Saltcorn würde damit aber auch Ändern/Löschen
+// über Ansichten und REST-API erlauben (z. B. IBAN/Betrag eines Auftrags, eigene Freigabe). Ausnahme: Klärungsnachweis.
+const leerGleich = (a, b) => (a == null || a === "" ? "" : String(a && typeof a === "object" && "id" in a ? a.id : a)) === (b == null || b === "" ? "" : String(b && typeof b === "object" && "id" in b ? b.id : b));
+async function schreibschutz({ table, row, old_row, updated_fields, user, configuration: c = {} }) {
+  if (!user || user.role_id === 1) return; // Plugin-Aktionen, Hintergrundaufträge, Administratoren
+  const tab = (table && table.name) || "Tabelle";
+  if (!c.loeschen && old_row && tab === "hibiscus_lauf") {
+    const neu = updated_fields || row || {};
+    const felder = Object.keys(neu).filter((k) => k !== "id" && !leerGleich(neu[k], old_row[k]));
+    if (felder.length && felder.every((k) => k === "klaerung")) {
+      if (old_row.status !== "Unklar") return { error: "Klärungsnachweis nur bei Status „Unklar“" };
+      if (await hatRecht(user, idOf(old_row.konto), "Lauf erstellen", "Lauf freigeben")) return;
+      return { error: "Kein Recht für dieses Konto" };
+    }
+    if (!felder.length) return;
+  }
+  const text = `${tab}: ${c.loeschen ? "Löschen" : old_row ? "Ändern" : "Anlegen"} nur über die Zahlungsverkehr-Aktionen bzw. durch Administratoren`;
+  if (c.loeschen) throw new Error(text); // Delete-Trigger laufen vor dem Löschen; der Fehler bricht ab
+  return { error: text };
+}
+
 const actions = {
+  hibiscus_schreibschutz: { description: "Validate-/Delete-Trigger: Schreiben nur durch Plugin-Aktionen oder Administratoren (Klärungsnachweis für Kontoberechtigte)",
+    configFields: [{ name: "loeschen", label: "Delete-Trigger", type: "Bool" }], run: schreibschutz },
   hibiscus_auftrag_vormerken: {
     description: "Überweisung aus einer beliebigen Tabelle als Hibiscus-Auftrag vormerken (Trigger Insert/Update oder Schaltfläche). Formeln sehen Schlüsselfelder als Objekte.",
     configFields: vormerkenFelder, run: vormerken,
